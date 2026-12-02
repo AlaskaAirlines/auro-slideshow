@@ -214,7 +214,7 @@ export class AuroSlideshow extends LitElement {
         attribute: false,
       },
       /**
-       * Stretches the slideshow to the full width of the browser window, so parts of the previous and next slides show beside the current slide. Each slide stays as wide as the slideshow's container.
+       * Stretches the slideshow to the full width of the browser window, so parts of the previous and next slides show beside the current slide. Each slide stays as wide as the slideshow's container. The slideshow's parent element must have `overflow-x: hidden`.
        */
       fullBleed: {
         attribute: "fullbleed",
