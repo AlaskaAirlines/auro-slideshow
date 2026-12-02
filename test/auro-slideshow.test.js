@@ -5,6 +5,9 @@ import sinon from "sinon";
 
 useAccessibleIt();
 
+const PLAY_LABEL = "Play slideshow";
+const PAUSE_LABEL = "Pause slideshow";
+
 const slides = html`
   <div style="width: 400px; display: flex; justify-content: center;">
     <p>Slide 1</p>
@@ -37,7 +40,7 @@ describe("auro-slideshow", () => {
     await expect(el.delay).to.equal(7000);
     await expect(el.scrollSpeed).to.equal(0.75);
     await expect(el.startDelay).to.equal(1000);
-    await expect(el.playBtnLabel).to.equal(el.playLabel);
+    await expect(el.playBtnLabel).to.equal(PLAY_LABEL);
     await expect(el.isPlaying).to.be.false;
     await expect(el.embla).to.not.be.null;
     await expect(el.slides).to.have.lengthOf(3);
@@ -67,9 +70,9 @@ describe("auro-slideshow", () => {
     await expect(el._playBtn).to.exist;
     await expect(el.isStopped).to.be.true;
     await expect(el.embla.plugins().autoplay.options.delay).to.equal(7000);
-    await expect(el.playBtnLabel).to.equal(el.playLabel);
+    await expect(el.playBtnLabel).to.equal(PLAY_LABEL);
     await expect(shadowButton.getAttribute("aria-label")).to.equal(
-      el.playLabel,
+      PLAY_LABEL,
     );
   });
 
@@ -84,9 +87,9 @@ describe("auro-slideshow", () => {
     await expect(el.playOnInit).to.be.true;
     await expect(el.isPlaying).to.be.true;
     await expect(el.isStopped).to.be.false;
-    await expect(el.playBtnLabel).to.equal(el.pauseLabel);
+    await expect(el.playBtnLabel).to.equal(PAUSE_LABEL);
     await expect(shadowButton.getAttribute("aria-label")).to.equal(
-      el.pauseLabel,
+      PAUSE_LABEL,
     );
   });
 
@@ -99,9 +102,9 @@ describe("auro-slideshow", () => {
 
     await expect(el.autoScroll).to.be.true;
     await expect(el._playBtn).to.exist;
-    await expect(el.playBtnLabel).to.equal(el.playLabel);
+    await expect(el.playBtnLabel).to.equal(PLAY_LABEL);
     await expect(shadowButton.getAttribute("aria-label")).to.equal(
-      el.playLabel,
+      PLAY_LABEL,
     );
   });
 
@@ -115,9 +118,9 @@ describe("auro-slideshow", () => {
     await expect(el.autoScroll).to.be.true;
     await expect(el.playOnInit).to.be.true;
     await expect(el.isPlaying).to.be.true;
-    await expect(el.playBtnLabel).to.equal(el.pauseLabel);
+    await expect(el.playBtnLabel).to.equal(PAUSE_LABEL);
     await expect(shadowButton.getAttribute("aria-label")).to.equal(
-      el.pauseLabel,
+      PAUSE_LABEL,
     );
   });
 
@@ -205,17 +208,17 @@ describe("auro-slideshow", () => {
     // Click to pause
     el._playBtn.click();
     await expect(el.isPlaying).to.be.false;
-    await expect(el.playBtnLabel).to.equal(el.playLabel);
+    await expect(el.playBtnLabel).to.equal(PLAY_LABEL);
     await expect(shadowButton.getAttribute("aria-label")).to.equal(
-      el.playLabel,
+      PLAY_LABEL,
     );
 
     // Click to play again
     el._playBtn.click();
     await expect(el.isPlaying).to.be.true;
-    await expect(el.playBtnLabel).to.equal(el.pauseLabel);
+    await expect(el.playBtnLabel).to.equal(PAUSE_LABEL);
     await expect(shadowButton.getAttribute("aria-label")).to.equal(
-      el.pauseLabel,
+      PAUSE_LABEL,
     );
   });
 

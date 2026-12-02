@@ -77,9 +77,6 @@ export class AuroSlideshow extends LitElement {
     this.navigation = false;
     this.pagination = false;
 
-    this.playLabel = "Play slideshow";
-    this.pauseLabel = "Pause slideshow";
-
     this.fullBleed = false;
 
     /** @private */
@@ -186,28 +183,6 @@ export class AuroSlideshow extends LitElement {
       startDelay: {
         attribute: "startdelay",
         type: Number,
-        reflect: true,
-      },
-      /**
-       * Deprecated: Use `ariaLabel.slideshow.play` instead.
-       * Sets the text screen readers announce for the play button. Used only when the `ariaLabel.slideshow.play` slot is empty.
-       * @deprecated Use `ariaLabel.slideshow.play` instead.
-       * @default "Play slideshow"
-       */
-      playLabel: {
-        attribute: "playlabel",
-        type: String,
-        reflect: true,
-      },
-      /**
-       * Deprecated: Use `ariaLabel.slideshow.pause` instead.
-       * Sets the text screen readers announce for the pause button. Used only when the `ariaLabel.slideshow.pause` slot is empty.
-       * @deprecated Use `ariaLabel.slideshow.pause` instead.
-       * @default "Pause slideshow"
-       */
-      pauseLabel: {
-        attribute: "pauselabel",
-        type: String,
         reflect: true,
       },
       /**
@@ -487,7 +462,7 @@ export class AuroSlideshow extends LitElement {
    */
   togglePlayButtonOnStop = () => {
     this.isPlaying = false;
-    this.playBtnLabel = this.runtimeUtils.getSlotText(this, "ariaLabel.slideshow.play") || this.playLabel;
+    this.playBtnLabel = this.runtimeUtils.getSlotText(this, "ariaLabel.slideshow.play") || "Play slideshow";
   };
 
   /**
@@ -496,7 +471,7 @@ export class AuroSlideshow extends LitElement {
    */
   togglePlayButtonOnPlay = () => {
     this.isPlaying = true;
-    this.playBtnLabel = this.runtimeUtils.getSlotText(this, "ariaLabel.slideshow.pause") || this.pauseLabel;
+    this.playBtnLabel = this.runtimeUtils.getSlotText(this, "ariaLabel.slideshow.pause") || "Pause slideshow";
   };
 
   /**
