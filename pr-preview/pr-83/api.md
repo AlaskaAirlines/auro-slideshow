@@ -68,7 +68,7 @@ A slideshow for presenting a series of images or other content in a space-saving
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/basic.html) -->
 <!-- The below content is automatically added from ./../apiExamples/basic.html -->
-<auro-slideshow>
+<auro-slideshow navigation>
 <div style="height: 480px">
 <img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1">
 </div>
@@ -92,7 +92,7 @@ A slideshow for presenting a series of images or other content in a space-saving
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/basic.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/basic.html -->
 
-<pre class="language-html"><code class="language-html">&lt;auro-slideshow&gt;
+<pre class="language-html"><code class="language-html">&lt;auro-slideshow navigation&gt;
   &lt;div style="height: 480px"&gt;
     &lt;img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1"&gt;
   &lt;/div&gt;
@@ -121,7 +121,7 @@ Set `autoplay` to add a play and pause button, so users can stop and start the s
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/autoplay.html) -->
 <!-- The below content is automatically added from ./../apiExamples/autoplay.html -->
-<auro-slideshow autoplay playOnInit loop>
+<auro-slideshow autoplay playOnInit loop navigation>
 <div style="height: 480px">
 <img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1">
 </div>
@@ -145,7 +145,7 @@ Set `autoplay` to add a play and pause button, so users can stop and start the s
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/autoplay.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/autoplay.html -->
 
-<pre class="language-html"><code class="language-html">&lt;auro-slideshow autoplay playOnInit loop&gt;
+<pre class="language-html"><code class="language-html">&lt;auro-slideshow autoplay playOnInit loop navigation&gt;
   &lt;div style="height: 480px"&gt;
     &lt;img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1"&gt;
   &lt;/div&gt;
@@ -227,7 +227,7 @@ To change how long each slide shows, set `delay` on an `autoplay` slideshow to a
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/delay.html) -->
 <!-- The below content is automatically added from ./../apiExamples/delay.html -->
-<auro-slideshow autoplay delay="2000">
+<auro-slideshow autoplay delay="2000" navigation>
 <div style="height: 480px">
 <img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1">
 </div>
@@ -251,7 +251,7 @@ To change how long each slide shows, set `delay` on an `autoplay` slideshow to a
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/delay.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/delay.html -->
 
-<pre class="language-html"><code class="language-html">&lt;auro-slideshow autoplay delay="2000"&gt;
+<pre class="language-html"><code class="language-html">&lt;auro-slideshow autoplay delay="2000" navigation&gt;
   &lt;div style="height: 480px"&gt;
     &lt;img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1"&gt;
   &lt;/div&gt;
@@ -486,7 +486,7 @@ Set `playOnInit` to start playing when the page loads. It applies only when `aut
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/playoninit.html) -->
 <!-- The below content is automatically added from ./../apiExamples/playoninit.html -->
-<auro-slideshow autoScroll playOnInit loop>
+<auro-slideshow autoScroll playOnInit loop navigation>
 <div style="height: 480px; max-width: 400px;">
 <img style="object-fit: cover;" src="https://picsum.photos/400/480?random=1" alt="Random image 1">
 </div>
@@ -510,7 +510,7 @@ Set `playOnInit` to start playing when the page loads. It applies only when `aut
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/playoninit.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/playoninit.html -->
 
-<pre class="language-html"><code class="language-html">&lt;auro-slideshow autoScroll playOnInit loop&gt;
+<pre class="language-html"><code class="language-html">&lt;auro-slideshow autoScroll playOnInit loop navigation&gt;
   &lt;div style="height: 480px; max-width: 400px;"&gt;
     &lt;img style="object-fit: cover;" src="https://picsum.photos/400/480?random=1" alt="Random image 1"&gt;
   &lt;/div&gt;
