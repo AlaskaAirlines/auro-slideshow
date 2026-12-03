@@ -8,4 +8,4 @@ Set `autoplay`, `autoScroll`, `playOnInit`, `delay`, `scrollSpeed`, `startDelay`
 
 ### Mobile behavior
 
-On touch devices, where the primary pointer is coarse, `autoScroll` and `navigation` are turned off. Users can swipe left or right to move through the slides.
+On touch devices, where the primary pointer is coarse, the slideshow turns off `autoScroll` and `navigation`. Users can swipe left or right to move through the slides.

@@ -21,7 +21,7 @@ The following sections are editable by making changes to the following files:
 
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./docs/partials/description.md) -->
 <!-- The below content is automatically added from ./docs/partials/description.md -->
-`<auro-slideshow>` is an [HTML custom element](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements) that displays a sequence of slides. Slides can advance on their own or be controlled by the user.
+`<auro-slideshow>` is an [HTML custom element](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements) that displays a sequence of slides. Slides can advance on their own, or users can move through them.
 
 The `<auro-slideshow>` element is a wrapper. Slides are slotted content and must be direct children of the element. Slides fill the width of the slideshow by default. To show more than one slide at a time, set a `max-width` on each slide.
 
@@ -42,7 +42,7 @@ Set `autoplay`, `autoScroll`, `playOnInit`, `delay`, `scrollSpeed`, `startDelay`
 
 ### Mobile behavior
 
-On touch devices, where the primary pointer is coarse, `autoScroll` and `navigation` are turned off. Users can swipe left or right to move through the slides.
+On touch devices, where the primary pointer is coarse, the slideshow turns off `autoScroll` and `navigation`. Users can swipe left or right to move through the slides.
 <!-- AURO-GENERATED-CONTENT:END -->
 
 ## Use cases
@@ -94,7 +94,7 @@ If your project can't process JS assets, use the pre-processed assets. Legacy br
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./apiExamples/basic.html) -->
 <!-- The below code snippet is automatically added from ./apiExamples/basic.html -->
 
-<pre class="language-html"><code class="language-html">&lt;auro-slideshow&gt;
+<pre class="language-html"><code class="language-html">&lt;auro-slideshow navigation&gt;
   &lt;div style="height: 480px"&gt;
     &lt;img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1"&gt;
   &lt;/div&gt;
