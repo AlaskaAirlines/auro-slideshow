@@ -77,9 +77,6 @@ export class AuroSlideshow extends LitElement {
     this.navigation = false;
     this.pagination = false;
 
-    this.playLabel = "Play slideshow";
-    this.pauseLabel = "Pause slideshow";
-
     this.fullBleed = false;
 
     /** @private */
@@ -99,7 +96,7 @@ export class AuroSlideshow extends LitElement {
 
     /**
      * @private
-     * The initial state or stop method has been called.
+     * Tracks whether playback is off because it hasn't started or because the user stopped it. Hovering over the slideshow doesn't change it, so playback resumes when the pointer leaves only if this is false.
      */
     this.isStopped = true;
 
@@ -189,28 +186,6 @@ export class AuroSlideshow extends LitElement {
         reflect: true,
       },
       /**
-       * Deprecated: Use `ariaLabel.slideshow.play` instead.
-       * Sets the text screen readers announce for the play button. Used only when the `ariaLabel.slideshow.play` slot is empty.
-       * @deprecated Use `ariaLabel.slideshow.play` instead.
-       * @default "Play slideshow"
-       */
-      playLabel: {
-        attribute: "playlabel",
-        type: String,
-        reflect: true,
-      },
-      /**
-       * Deprecated: Use `ariaLabel.slideshow.pause` instead.
-       * Sets the text screen readers announce for the pause button. Used only when the `ariaLabel.slideshow.pause` slot is empty.
-       * @deprecated Use `ariaLabel.slideshow.pause` instead.
-       * @default "Pause slideshow"
-       */
-      pauseLabel: {
-        attribute: "pauselabel",
-        type: String,
-        reflect: true,
-      },
-      /**
        * Goes back to the first slide after the last slide instead of stopping at the end. When `loop` isn't set, `autoplay` and `autoScroll` stop on the last slide.
        */
       loop: {
@@ -239,7 +214,7 @@ export class AuroSlideshow extends LitElement {
         attribute: false,
       },
       /**
-       * Stretches the slideshow to the full width of the browser window, so parts of the previous and next slides show beside the current slide. Each slide stays as wide as the slideshow's container.
+       * Stretches the slideshow to the full width of the browser window, so parts of the previous and next slides show beside the current slide. Each slide stays as wide as the slideshow's container. The slideshow's parent element must have `overflow-x: hidden`.
        */
       fullBleed: {
         attribute: "fullbleed",
@@ -326,9 +301,9 @@ export class AuroSlideshow extends LitElement {
   // ========== PRIVATE METHODS =================
 
   /**
-   * Calculates the difference between the left edge of the slideshow wrapper and the Embla container.
+   * Gets the function that returns the distance in pixels from the left edge of the browser window to where the content of the slideshow wrapper starts, after its left padding, or `0` when `fullBleed` isn't set. Embla uses it to align the first slide when `fullBleed` is set.
    * @private
-   * @returns {() => number} The function that returns the offset in pixels.
+   * @returns {() => number} The function that returns the distance in pixels.
    */
   get _customAlign() {
     if (!this.fullBleed) return () => 0;
@@ -357,7 +332,7 @@ export class AuroSlideshow extends LitElement {
 
   /**
    * @private
-   * Initializes the Embla carousel with the provided options and plugins.
+   * Creates the Embla carousel with the options and plugins that the slideshow's attributes call for, and adds the event listeners for the features that are turned on.
    */
   initializeEmbla() {
     const emblaNode = this.shadowRoot.querySelector(".embla");
@@ -444,8 +419,7 @@ export class AuroSlideshow extends LitElement {
 
   /**
    * @private
-   * Gets slides from the slot, adds necessary classes and event listeners,
-   * and updates the Embla instance with the new slides.
+   * Collects the slides from the default slot and gives each one the `embla__slide` class and a `keydown` listener. Sets `tabindex` to `0` on the first slide and `-1` on the others, then moves the slides into the Embla container.
    */
   updateSlides() {
     if (this._slot) {
@@ -471,7 +445,7 @@ export class AuroSlideshow extends LitElement {
 
   /**
    * @private
-   * Toggles the tabindex attribute on the active slide to allow keyboard navigation.
+   * Called when the selected slide changes. Sets the `tabindex` attribute to `0` on the active slide and `-1` on the other slides, so only the active slide is reachable with the Tab key.
    */
   toggleTabIndex = () => {
     const activeSlide = this.slides[this.embla.selectedScrollSnap()];
@@ -483,26 +457,26 @@ export class AuroSlideshow extends LitElement {
 
   /**
    * @private
-   * Toggles the icon and aria-label of the play button to stopped state.
+   * Called when playback stops, or when Embla initializes without playback running. Sets the play button to its stopped state: shows the play icon and names the button with the `ariaLabel.slideshow.play` slot text, or "Play slideshow" when the slot is empty.
    */
   togglePlayButtonOnStop = () => {
     this.isPlaying = false;
-    this.playBtnLabel = this.runtimeUtils.getSlotText(this, "ariaLabel.slideshow.play") || this.playLabel;
+    this.playBtnLabel = this.runtimeUtils.getSlotText(this, "ariaLabel.slideshow.play") || "Play slideshow";
   };
 
   /**
    * @private
-   * Toggles the icon and aria-label of the play button to playing state.
+   * Called when playback starts, or when Embla initializes with playback running. Sets the play button to its playing state: shows the pause icon and names the button with the `ariaLabel.slideshow.pause` slot text, or "Pause slideshow" when the slot is empty.
    */
   togglePlayButtonOnPlay = () => {
     this.isPlaying = true;
-    this.playBtnLabel = this.runtimeUtils.getSlotText(this, "ariaLabel.slideshow.pause") || this.pauseLabel;
+    this.playBtnLabel = this.runtimeUtils.getSlotText(this, "ariaLabel.slideshow.pause") || "Pause slideshow";
   };
 
   /**
    * @private
-   * Matches the play button state to the active plugin. Embla emits init after the plugin has
-   * already started playing on load, so init can't be treated as stopped.
+   * Called when Embla initializes. Matches the play button state to the active plugin. Embla emits `init` after the plugin has
+   * already started playing on load, so `init` can't be treated as stopped.
    */
   syncPlayState = () => {
     const plugins = this.embla?.plugins();
@@ -517,7 +491,7 @@ export class AuroSlideshow extends LitElement {
 
   /**
    * @private
-   * Adds and removes disabled attribute if at the beginning or end of the slideshow and loop is off.
+   * Called when the selected slide changes, and when Embla initializes or reinitializes. Adds the `disabled` attribute to the previous or next button when the slideshow can't scroll in that direction, such as at the first or last slide when `loop` isn't set, and removes it otherwise.
    */
   toggleNavBtnsState = () => {
     if (this.embla.canScrollPrev()) {
@@ -535,7 +509,7 @@ export class AuroSlideshow extends LitElement {
 
   /**
    * @private
-   * Stops autoplay when the user interacts with the navigation controls or pagination dots.
+   * Stops `autoplay` or `autoScroll` playback when the user interacts with the navigation controls or pagination dots.
    */
   stopOnInteraction = () => {
     if (this.isPlaying) {
@@ -547,8 +521,8 @@ export class AuroSlideshow extends LitElement {
 
   /**
    * @private
-   * Checks to see if the user is on a touch device.
-   * @returns {boolean} True if touch device, false otherwise.
+   * Checks whether the primary pointer is coarse, as on a touch screen.
+   * @returns {boolean} True if the primary pointer is coarse; false otherwise.
    */
   isTouchDevice() {
     return window.matchMedia("(pointer: coarse)").matches;
@@ -558,7 +532,7 @@ export class AuroSlideshow extends LitElement {
 
   /**
    * @private
-   * Handles the slot change event to update slides and initialize or reinitialize Embla.
+   * Called when the slides in the default slot change. Updates the slides and initializes or reinitializes Embla.
    */
   handleSlotChange() {
     this.updateSlides();
@@ -582,8 +556,8 @@ export class AuroSlideshow extends LitElement {
 
   /**
    * @private
-   * @param {string} direction - The direction of the navigation ("prev" or "next").
-   * Handles click events on the previous and next buttons.
+   * Called when the previous or next button is clicked. Scrolls to the previous or next slide, then stops automatic playback if it's running.
+   * @param {string} direction - The direction to scroll, either `prev` or `next`.
    */
   handleNavClick(direction) {
     if (direction === "prev") {
@@ -597,8 +571,8 @@ export class AuroSlideshow extends LitElement {
 
   /**
    * @private
-   * @param {KeyboardEvent} event - The keydown event triggered by the user.
-   * Allows users to navigate through the slideshow using left/right arrow keys.
+   * Called when a key is pressed on a slide. Scrolls to the previous slide on the left arrow key and to the next slide on the right arrow key, then moves focus to the active slide.
+   * @param {KeyboardEvent} event - The `keydown` event triggered by the user.
    */
   handleKeydown = (event) => {
     const focusActiveSlide = () => {
@@ -621,7 +595,7 @@ export class AuroSlideshow extends LitElement {
 
   /**
    * @private
-   * Handles click events on the play button to toggle autoplay or autoScroll.
+   * Called when the play and pause button is clicked. Stops automatic playback if it's playing, and starts it otherwise.
    */
   handlePlayClick() {
     if (this.isPlaying) {
@@ -637,7 +611,7 @@ export class AuroSlideshow extends LitElement {
 
   /**
    * @private
-   * Handles mouse enter event on the slideshow container to stop autoplay or autoScroll.
+   * Called when the mouse pointer enters the slideshow container. Stops automatic playback if it's playing, and remembers that hovering stopped it.
    */
   handleMouseEnter = () => {
     if (this.isPlaying) {
@@ -648,8 +622,7 @@ export class AuroSlideshow extends LitElement {
 
   /**
    * @private
-   * Handles mouse leave event on the slideshow container to start autoplay or autoScroll.
-   * It starts playing only if the slideshow was stopped by hovering.
+   * Called when the mouse pointer leaves the slideshow container. Resumes automatic playback only if hovering the slideshow stopped it.
    */
   handleMouseLeave = () => {
     if (!this.isPlaying && !this.isStopped && this.isHovered) {
@@ -747,8 +720,7 @@ export class AuroSlideshow extends LitElement {
 
   /**
    * @private
-   * Adds autoplay progress listeners to the progress bar.
-   * This function updates the progress bar animation based on the autoplay timer.
+   * Adds listeners that update the progress bar animation to match the `autoplay` timer.
    */
   addAutoplayProgressListeners = (emblaApi, progressNode) => {
     const progressBarNode = progressNode.querySelector(".embla__progress__bar");
@@ -841,11 +813,11 @@ export class AuroSlideshow extends LitElement {
   // ========== RENDER METHODS =================
 
   /**
-   * Internal function to generate the HTML for the icon to use.
+   * Creates the HTML for an icon from SVG content.
    * @private
-   * @param {string} svgContent - The SVG content to be embedded.
-   * @param {boolean} hideIcon - Whether the icon should be hidden
-   * @returns {Element} The HTML element containing the SVG icon.
+   * @param {string} svgContent - The SVG content to embed in the icon.
+   * @param {boolean} [hideIcon=false] - If true, hides the icon. If false, shows it.
+   * @returns {import("lit").TemplateResult} The template for the icon element that contains the SVG.
    */
   generateIconHtml(svgContent, hideIcon) {
     const dom = new DOMParser().parseFromString(svgContent, "text/html");
@@ -858,7 +830,7 @@ export class AuroSlideshow extends LitElement {
   /**
    * Generates the HTML for the navigation controls (previous and next buttons).
    * @private
-   * @returns {Element} The HTML element containing the navigation controls.
+   * @returns {import("lit").TemplateResult} The template for the previous and next buttons.
    */
   renderNavigationControls() {
     return html`
@@ -901,9 +873,9 @@ export class AuroSlideshow extends LitElement {
   }
 
   /**
-   * Generates the HTML for the pagination container, which includes the play button and pagination dots.
-   * If autoplay or autoScroll is enabled, it renders the play button.
-   * If pagination is enabled, it renders the dots.
+   * Generates the HTML for the pagination container, which holds the play button and the pagination dots.
+   * Renders the play button when `autoplay` is set, or when `autoScroll` is set on a device that isn't a touch device.
+   * Renders the dots when `pagination` is set.
    * @private
    */
   renderPaginationContainer() {
