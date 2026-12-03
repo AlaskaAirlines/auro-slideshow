@@ -8,7 +8,7 @@
 
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/partials/description.md) -->
 <!-- The below content is automatically added from ./../docs/partials/description.md -->
-`<auro-slideshow>` is an [HTML custom element](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements) that displays a sequence of slides. Slides can advance on their own or be controlled by the user.
+`<auro-slideshow>` is an [HTML custom element](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements) that displays a sequence of slides. Slides can advance on their own, or users can move through them.
 
 The `<auro-slideshow>` element is a wrapper. Slides are slotted content and must be direct children of the element. Slides fill the width of the slideshow by default. To show more than one slide at a time, set a `max-width` on each slide.
 
@@ -35,7 +35,7 @@ Use `<auro-slideshow>` when you need to:
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/autoplay.html) -->
 <!-- The below content is automatically added from ./../apiExamples/autoplay.html -->
-<auro-slideshow autoplay playOnInit loop>
+<auro-slideshow autoplay playOnInit loop navigation>
 <div style="height: 480px">
 <img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1">
 </div>
@@ -59,7 +59,7 @@ Use `<auro-slideshow>` when you need to:
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/autoplay.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/autoplay.html -->
 
-<pre class="language-html"><code class="language-html">&lt;auro-slideshow autoplay playOnInit loop&gt;
+<pre class="language-html"><code class="language-html">&lt;auro-slideshow autoplay playOnInit loop navigation&gt;
   &lt;div style="height: 480px"&gt;
     &lt;img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1"&gt;
   &lt;/div&gt;
