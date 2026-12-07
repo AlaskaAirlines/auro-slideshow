@@ -211,6 +211,21 @@ describe("auro-slideshow", () => {
     });
   }
 
+  // Removing the delay attribute sets the property to null, which autoplay
+  // used to call as a function and throw on.
+  for (const delay of [null, undefined]) {
+    it(`uses the default delay with autoplay when delay is ${delay}`, async () => {
+      const el = await fixture(html`
+        <auro-slideshow autoplay playOnInit .delay=${delay}>
+          ${slides}
+        </auro-slideshow>
+      `);
+
+      await expect(el.embla.plugins().autoplay.options.delay).to.equal(7000);
+      await expect(el.embla.plugins().autoplay.isPlaying()).to.be.true;
+    });
+  }
+
   for (const [scrollSpeed, startDelay] of [
     [2, 0],
     ["2", "0"],

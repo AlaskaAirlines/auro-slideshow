@@ -26,6 +26,8 @@ import iconVersion from "./iconVersion.js";
 
 import styleCss from "./styles/style.scss";
 
+const DEFAULT_DELAY = 7000;
+
 /**
  * A slideshow for presenting a series of images or other content in a space-saving way, with manual controls or automatic advancing.
  *
@@ -66,7 +68,7 @@ export class AuroSlideshow extends LitElement {
 
   _initializeDefaults() {
     this.autoplay = false;
-    this.delay = 7000;
+    this.delay = DEFAULT_DELAY;
 
     this.autoScroll = false;
     this.scrollSpeed = 0.75;
@@ -355,10 +357,11 @@ export class AuroSlideshow extends LitElement {
 
     const autoplayOptions = {
       playOnInit: this.playOnInit,
-      // Autoplay treats a non-number delay as a function, so convert a numeric
-      // string set on the property (for example by React 19) to a number.
-      delay:
-        typeof this.delay === "string" ? Number(this.delay) : this.delay,
+      // Autoplay treats a non-number delay as a function. Convert a numeric
+      // string set on the property (for example by React 19) to a number, and
+      // use the default when delay is unset, such as after removing the
+      // attribute, instead of letting null become 0.
+      delay: this.delay == null ? DEFAULT_DELAY : Number(this.delay),
       stopOnLastSnap: !this.loop,
     };
 
