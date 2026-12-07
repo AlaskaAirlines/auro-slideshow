@@ -158,6 +158,7 @@ export class AuroSlideshow extends LitElement {
       },
       /**
        * Sets how long each slide shows before the slideshow moves to the next one, in milliseconds. Applies only when `autoplay` is set.
+       * @type {number | `${number}`}
        * @relevantWhen autoplay
        * @default 7000
        */
@@ -167,6 +168,7 @@ export class AuroSlideshow extends LitElement {
       },
       /**
        * Sets how fast the slides scroll, in pixels per frame. Use a higher number to scroll faster. Applies only when `autoScroll` is set.
+       * @type {number | `${number}`}
        * @relevantWhen autoScroll
        * @default 0.75
        */
@@ -177,6 +179,7 @@ export class AuroSlideshow extends LitElement {
       },
       /**
        * Sets how long the slideshow waits before it starts or resumes scrolling, in milliseconds. Applies only when `autoScroll` is set.
+       * @type {number | `${number}`}
        * @relevantWhen autoScroll
        * @default 1000
        */
@@ -352,7 +355,10 @@ export class AuroSlideshow extends LitElement {
 
     const autoplayOptions = {
       playOnInit: this.playOnInit,
-      delay: this.delay,
+      // Autoplay treats a non-number delay as a function, so convert a numeric
+      // string set on the property (for example by React 19) to a number.
+      delay:
+        typeof this.delay === "string" ? Number(this.delay) : this.delay,
       stopOnLastSnap: !this.loop,
     };
 
