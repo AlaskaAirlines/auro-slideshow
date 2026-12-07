@@ -195,6 +195,47 @@ describe("auro-slideshow", () => {
     );
   });
 
+  // Frameworks that set properties (React 19, Svelte, Vue `.prop`) pass a
+  // quoted value through as a string, bypassing the attribute converter, so
+  // both forms must behave the same when set directly on the property.
+  for (const delay of [1000, "1000"]) {
+    it(`advances with autoplay when delay is set as a ${typeof delay} property`, async () => {
+      const el = await fixture(html`
+        <auro-slideshow autoplay playOnInit .delay=${delay}>
+          ${slides}
+        </auro-slideshow>
+      `);
+
+      await expect(el.embla.plugins().autoplay.options.delay).to.equal(1000);
+      await expect(el.embla.selectedScrollSnap()).to.equal(0);
+
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      await expect(el.embla.selectedScrollSnap()).to.equal(1);
+    });
+  }
+
+  for (const [scrollSpeed, startDelay] of [
+    [2, 0],
+    ["2", "0"],
+  ]) {
+    it(`plays with autoScroll when scrollSpeed and startDelay are set as ${typeof scrollSpeed} properties`, async () => {
+      const el = await fixture(html`
+        <auro-slideshow
+          autoScroll
+          playOnInit
+          .scrollSpeed=${scrollSpeed}
+          .startDelay=${startDelay}
+        >
+          ${slides}
+        </auro-slideshow>
+      `);
+
+      await new Promise((resolve) => setTimeout(resolve, 150));
+      await expect(el.embla.plugins().autoScroll.isPlaying()).to.be.true;
+      await expect(el.isPlaying).to.be.true;
+    });
+  }
+
   it("toggles play/pause state when play button is clicked", async () => {
     const el = await fixture(html`
       <auro-slideshow autoplay playOnInit> ${slides} </auro-slideshow>
