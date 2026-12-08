@@ -26,6 +26,8 @@ import iconVersion from "./iconVersion.js";
 
 import styleCss from "./styles/style.scss";
 
+const DEFAULT_DELAY = 7000;
+
 /**
  * A slideshow for presenting a series of images or other content in a space-saving way, with manual controls or automatic advancing.
  *
@@ -66,7 +68,7 @@ export class AuroSlideshow extends LitElement {
 
   _initializeDefaults() {
     this.autoplay = false;
-    this.delay = 7000;
+    this.delay = DEFAULT_DELAY;
 
     this.autoScroll = false;
     this.scrollSpeed = 0.75;
@@ -158,6 +160,7 @@ export class AuroSlideshow extends LitElement {
       },
       /**
        * Sets how long each slide shows before the slideshow moves to the next one, in milliseconds. Applies only when `autoplay` is set.
+       * @type {number | `${number}`}
        * @relevantWhen autoplay
        * @default 7000
        */
@@ -167,6 +170,7 @@ export class AuroSlideshow extends LitElement {
       },
       /**
        * Sets how fast the slides scroll, in pixels per frame. Use a higher number to scroll faster. Applies only when `autoScroll` is set.
+       * @type {number | `${number}`}
        * @relevantWhen autoScroll
        * @default 0.75
        */
@@ -177,6 +181,7 @@ export class AuroSlideshow extends LitElement {
       },
       /**
        * Sets how long the slideshow waits before it starts or resumes scrolling, in milliseconds. Applies only when `autoScroll` is set.
+       * @type {number | `${number}`}
        * @relevantWhen autoScroll
        * @default 1000
        */
@@ -352,7 +357,11 @@ export class AuroSlideshow extends LitElement {
 
     const autoplayOptions = {
       playOnInit: this.playOnInit,
-      delay: this.delay,
+      // Autoplay treats a non-number delay as a function. Convert a numeric
+      // string set on the property (for example by React 19) to a number, and
+      // use the default when delay is unset, such as after removing the
+      // attribute, instead of letting null become 0.
+      delay: this.delay == null ? DEFAULT_DELAY : Number(this.delay),
       stopOnLastSnap: !this.loop,
     };
 
