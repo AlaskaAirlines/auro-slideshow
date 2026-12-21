@@ -21,18 +21,18 @@ A slideshow for presenting a series of images or other content in a space-saving
 
 ### Properties and attributes
 
-| Properties  | Attributes  | Modifiers | Type                  | Default | Relevant when | Description                                                                                                                                                                                                                                                                                                     |
-| ----------- | ----------- | --------- | --------------------- | ------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| autoplay    | autoplay    |           | boolean               |         |               | Adds a play and pause button and moves to the next slide after each `delay`. The slideshow starts playing on page load only when `playOnInit` is also set.                                                                                                                                                      |
-| autoScroll  | autoscroll  |           | boolean               |         |               | Scrolls the slides at a steady pace instead of stopping on each slide, and adds a play and pause button. The slideshow starts scrolling on page load only when `playOnInit` is also set. Doesn't apply on touch devices (those with a coarse primary pointer), and `autoplay` takes priority when both are set. |
-| delay       | delay       |           | number \| `${number}` | `7000`  | `autoplay`    | Sets how long each slide shows before the slideshow moves to the next one, in milliseconds. Applies only when `autoplay` is set.                                                                                                                                                                                |
-| fullBleed   | fullbleed   |           | boolean               |         |               | Stretches the slideshow to the full width of the browser window, so parts of the previous and next slides show beside the current slide. Each slide stays as wide as the slideshow's container. The slideshow's parent element must have `overflow-x: hidden`.                                                  |
-| loop        | loop        |           | boolean               |         |               | Goes back to the first slide after the last slide instead of stopping at the end. When `loop` isn't set, `autoplay` and `autoScroll` stop on the last slide.                                                                                                                                                    |
-| navigation  | navigation  |           | boolean               |         |               | Shows previous and next arrow buttons when the slides are hovered. When `loop` isn't set, the arrow for a direction is hidden at the first or last slide. The arrows don't appear on touch devices, where the primary pointer is coarse.                                                                        |
-| pagination  | pagination  |           | boolean               |         |               | Shows a dot for each slide, with a wider dot for the current slide. When `autoplay` is set, the current dot also shows a progress bar.                                                                                                                                                                          |
-| playOnInit  | playoninit  |           | boolean               |         |               | Starts playback when the slideshow loads. Applies only when `autoplay` or `autoScroll` is set.                                                                                                                                                                                                                  |
-| scrollSpeed | scrollspeed |           | number \| `${number}` | `0.75`  | `autoScroll`  | Sets how fast the slides scroll, in pixels per frame. Use a higher number to scroll faster. Applies only when `autoScroll` is set.                                                                                                                                                                              |
-| startDelay  | startdelay  |           | number \| `${number}` | `1000`  | `autoScroll`  | Sets how long the slideshow waits before it starts or resumes scrolling, in milliseconds. Applies only when `autoScroll` is set.                                                                                                                                                                                |
+| Properties  | Attributes  | Modifiers | Type                  | Default | Category | Relevant when | Description                                                                                                                                                                                                                                                                                                     |
+| ----------- | ----------- | --------- | --------------------- | ------- | -------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| autoplay    | autoplay    |           | boolean               |         | behavior |               | Adds a play and pause button and moves to the next slide after each `delay`. The slideshow starts playing on page load only when `playOnInit` is also set.                                                                                                                                                      |
+| autoScroll  | autoscroll  |           | boolean               |         | behavior |               | Scrolls the slides at a steady pace instead of stopping on each slide, and adds a play and pause button. The slideshow starts scrolling on page load only when `playOnInit` is also set. Doesn't apply on touch devices (those with a coarse primary pointer), and `autoplay` takes priority when both are set. |
+| delay       | delay       |           | number \| `${number}` | `7000`  | behavior | `autoplay`    | Sets how long each slide shows before the slideshow moves to the next one, in milliseconds. Applies only when `autoplay` is set.                                                                                                                                                                                |
+| loop        | loop        |           | boolean               |         | behavior |               | Goes back to the first slide after the last slide instead of stopping at the end. When `loop` isn't set, `autoplay` and `autoScroll` stop on the last slide.                                                                                                                                                    |
+| playOnInit  | playoninit  |           | boolean               |         | behavior |               | Starts playback when the slideshow loads. Applies only when `autoplay` or `autoScroll` is set.                                                                                                                                                                                                                  |
+| scrollSpeed | scrollspeed |           | number \| `${number}` | `0.75`  | behavior | `autoScroll`  | Sets how fast the slides scroll, in pixels per frame. Use a higher number to scroll faster. Applies only when `autoScroll` is set.                                                                                                                                                                              |
+| startDelay  | startdelay  |           | number \| `${number}` | `1000`  | behavior | `autoScroll`  | Sets how long the slideshow waits before it starts or resumes scrolling, in milliseconds. Applies only when `autoScroll` is set.                                                                                                                                                                                |
+| fullBleed   | fullbleed   |           | boolean               |         | ui       |               | Stretches the slideshow to the full width of the browser window, so parts of the previous and next slides show beside the current slide. Each slide stays as wide as the slideshow's container. The slideshow's parent element must have `overflow-x: hidden`.                                                  |
+| navigation  | navigation  |           | boolean               |         | ui       |               | Shows previous and next arrow buttons when the slides are hovered. When `loop` isn't set, the arrow for a direction is hidden at the first or last slide. The arrows don't appear on touch devices, where the primary pointer is coarse.                                                                        |
+| pagination  | pagination  |           | boolean               |         | ui       |               | Shows a dot for each slide, with a wider dot for the current slide. When `autoplay` is set, the current dot also shows a progress bar.                                                                                                                                                                          |
 
 ### Methods
 
@@ -46,13 +46,13 @@ A slideshow for presenting a series of images or other content in a space-saving
 
 ### Slots
 
-| Name                      | Relevant when | Description                                                                                           |
-| ------------------------- | ------------- | ----------------------------------------------------------------------------------------------------- |
-| (default)                 |               | The slides. Each direct child element becomes one slide.                                              |
-| ariaLabel.scroll.left     | `navigation`  | Text screen readers announce for the previous slide button. Defaults to "Previous slide".             |
-| ariaLabel.scroll.right    | `navigation`  | Text screen readers announce for the next slide button. Defaults to "Next slide".                     |
-| ariaLabel.slideshow.pause |               | Text screen readers announce for the button that pauses the slideshow. Defaults to "Pause slideshow". |
-| ariaLabel.slideshow.play  |               | Text screen readers announce for the button that starts the slideshow. Defaults to "Play slideshow".  |
+| Name                      | Category | Relevant when | Description                                                                                           |
+| ------------------------- | -------- | ------------- | ----------------------------------------------------------------------------------------------------- |
+| (default)                 | ui       |               | The slides. Each direct child element becomes one slide.                                              |
+| ariaLabel.scroll.left     | a11y     | `navigation`  | Text screen readers announce for the previous slide button. Defaults to "Previous slide".             |
+| ariaLabel.scroll.right    | a11y     | `navigation`  | Text screen readers announce for the next slide button. Defaults to "Next slide".                     |
+| ariaLabel.slideshow.pause | a11y     |               | Text screen readers announce for the button that pauses the slideshow. Defaults to "Pause slideshow". |
+| ariaLabel.slideshow.play  | a11y     |               | Text screen readers announce for the button that starts the slideshow. Defaults to "Play slideshow".  |
 
 ### CSS shadow parts
 
@@ -62,12 +62,15 @@ A slideshow for presenting a series of images or other content in a space-saving
 | play-pause-button |               | The button that plays and pauses the slideshow, shown when `autoplay` is set, or when `autoScroll` is set on a device that isn't a touch device. |
 | prev-button       | `navigation`  | The button that goes to the previous slide, shown when `navigation` is set, except on touch devices.                                             |
 <!-- AURO-GENERATED-CONTENT:END -->
+<!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/pages/examples.md) -->
+<!-- The below content is automatically added from ./../docs/pages/examples.md -->
 
 ## Basic
 
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/basic.html) -->
 <!-- The below content is automatically added from ./../apiExamples/basic.html -->
+
 <auro-slideshow navigation>
 <div style="height: 480px">
 <img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1">
@@ -91,8 +94,7 @@ A slideshow for presenting a series of images or other content in a space-saving
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/basic.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/basic.html -->
-
-<pre class="language-html"><code class="language-html">&lt;auro-slideshow navigation&gt;
+<pre class="language-html"><code class="language-html">&#10;&lt;auro-slideshow navigation&gt;
   &lt;div style="height: 480px"&gt;
     &lt;img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1"&gt;
   &lt;/div&gt;
@@ -121,6 +123,7 @@ Set `autoplay` to add a play and pause button, so users can stop and start the s
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/autoplay.html) -->
 <!-- The below content is automatically added from ./../apiExamples/autoplay.html -->
+
 <auro-slideshow autoplay playOnInit loop navigation>
 <div style="height: 480px">
 <img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1">
@@ -144,8 +147,7 @@ Set `autoplay` to add a play and pause button, so users can stop and start the s
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/autoplay.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/autoplay.html -->
-
-<pre class="language-html"><code class="language-html">&lt;auro-slideshow autoplay playOnInit loop navigation&gt;
+<pre class="language-html"><code class="language-html">&#10;&lt;auro-slideshow autoplay playOnInit loop navigation&gt;
   &lt;div style="height: 480px"&gt;
     &lt;img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1"&gt;
   &lt;/div&gt;
@@ -199,7 +201,6 @@ Using a `pagination` dot or a `navigation` arrow stops the slideshow.
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/autoscroll.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/autoscroll.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-slideshow navigation autoScroll playOnInit loop&gt;
   &lt;div style="height: 480px; max-width: 400px;"&gt;
     &lt;img style="object-fit: cover;" src="https://picsum.photos/400/480?random=1" alt="Random image 1"&gt;
@@ -227,6 +228,7 @@ To change how long each slide shows, set `delay` on an `autoplay` slideshow to a
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/delay.html) -->
 <!-- The below content is automatically added from ./../apiExamples/delay.html -->
+
 <auro-slideshow autoplay delay="2000" navigation>
 <div style="height: 480px">
 <img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1">
@@ -250,8 +252,7 @@ To change how long each slide shows, set `delay` on an `autoplay` slideshow to a
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/delay.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/delay.html -->
-
-<pre class="language-html"><code class="language-html">&lt;auro-slideshow autoplay delay="2000" navigation&gt;
+<pre class="language-html"><code class="language-html">&#10;&lt;auro-slideshow autoplay delay="2000" navigation&gt;
   &lt;div style="height: 480px"&gt;
     &lt;img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1"&gt;
   &lt;/div&gt;
@@ -278,6 +279,7 @@ Set `fullBleed` to show parts of the previous and next slides beside the current
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/full-bleed.html) -->
 <!-- The below content is automatically added from ./../apiExamples/full-bleed.html -->
+
 <auro-slideshow fullBleed autoplay navigation loop>
 <div style="height: 480px">
 <img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1">
@@ -301,8 +303,7 @@ Set `fullBleed` to show parts of the previous and next slides beside the current
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/full-bleed.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/full-bleed.html -->
-
-<pre class="language-html"><code class="language-html">&lt;auro-slideshow fullBleed autoplay navigation loop&gt;
+<pre class="language-html"><code class="language-html">&#10;&lt;auro-slideshow fullBleed autoplay navigation loop&gt;
   &lt;div style="height: 480px"&gt;
     &lt;img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1"&gt;
   &lt;/div&gt;
@@ -329,6 +330,7 @@ When `loop` is set, the slideshow goes back to the first slide after the last sl
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/loop.html) -->
 <!-- The below content is automatically added from ./../apiExamples/loop.html -->
+
 <auro-slideshow pagination navigation loop>
 <div style="height: 480px">
 <img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1">
@@ -352,8 +354,7 @@ When `loop` is set, the slideshow goes back to the first slide after the last sl
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/loop.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/loop.html -->
-
-<pre class="language-html"><code class="language-html">&lt;auro-slideshow pagination navigation loop&gt;
+<pre class="language-html"><code class="language-html">&#10;&lt;auro-slideshow pagination navigation loop&gt;
   &lt;div style="height: 480px"&gt;
     &lt;img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1"&gt;
   &lt;/div&gt;
@@ -384,6 +385,7 @@ The arrows don't appear on touch devices, where the primary pointer is coarse.
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/navigation.html) -->
 <!-- The below content is automatically added from ./../apiExamples/navigation.html -->
+
 <auro-slideshow navigation>
 <div style="height: 480px">
 <img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1">
@@ -407,8 +409,7 @@ The arrows don't appear on touch devices, where the primary pointer is coarse.
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/navigation.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/navigation.html -->
-
-<pre class="language-html"><code class="language-html">&lt;auro-slideshow navigation&gt;
+<pre class="language-html"><code class="language-html">&#10;&lt;auro-slideshow navigation&gt;
   &lt;div style="height: 480px"&gt;
     &lt;img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1"&gt;
   &lt;/div&gt;
@@ -435,6 +436,7 @@ Set `pagination` to show a dot for each slide. The current slide's dot is wider 
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/pagination.html) -->
 <!-- The below content is automatically added from ./../apiExamples/pagination.html -->
+
 <auro-slideshow pagination>
 <div style="height: 480px">
 <img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1">
@@ -458,8 +460,7 @@ Set `pagination` to show a dot for each slide. The current slide's dot is wider 
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/pagination.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/pagination.html -->
-
-<pre class="language-html"><code class="language-html">&lt;auro-slideshow pagination&gt;
+<pre class="language-html"><code class="language-html">&#10;&lt;auro-slideshow pagination&gt;
 &lt;div style="height: 480px"&gt;
     &lt;img style="object-fit: cover;" src="https://picsum.photos/1000/480?random=1" alt="Random image 1"&gt;
 &lt;/div&gt;
@@ -486,6 +487,7 @@ Set `playOnInit` to start playing when the page loads. It applies only when `aut
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/playoninit.html) -->
 <!-- The below content is automatically added from ./../apiExamples/playoninit.html -->
+
 <auro-slideshow autoScroll playOnInit loop navigation>
 <div style="height: 480px; max-width: 400px;">
 <img style="object-fit: cover;" src="https://picsum.photos/400/480?random=1" alt="Random image 1">
@@ -509,8 +511,7 @@ Set `playOnInit` to start playing when the page loads. It applies only when `aut
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/playoninit.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/playoninit.html -->
-
-<pre class="language-html"><code class="language-html">&lt;auro-slideshow autoScroll playOnInit loop navigation&gt;
+<pre class="language-html"><code class="language-html">&#10;&lt;auro-slideshow autoScroll playOnInit loop navigation&gt;
   &lt;div style="height: 480px; max-width: 400px;"&gt;
     &lt;img style="object-fit: cover;" src="https://picsum.photos/400/480?random=1" alt="Random image 1"&gt;
   &lt;/div&gt;
@@ -537,6 +538,7 @@ To change how fast an `autoScroll` slideshow moves, set `scrollSpeed` to a numbe
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/scrollspeed.html) -->
 <!-- The below content is automatically added from ./../apiExamples/scrollspeed.html -->
+
 <auro-slideshow navigation autoScroll scrollSpeed="2.88" loop>
 <div style="height: 480px; max-width: 400px;">
 <img style="object-fit: cover;" src="https://picsum.photos/400/480?random=1" alt="Random image 1">
@@ -560,8 +562,7 @@ To change how fast an `autoScroll` slideshow moves, set `scrollSpeed` to a numbe
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/scrollspeed.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/scrollspeed.html -->
-
-<pre class="language-html"><code class="language-html">&lt;auro-slideshow navigation autoScroll scrollSpeed="2.88" loop&gt;
+<pre class="language-html"><code class="language-html">&#10;&lt;auro-slideshow navigation autoScroll scrollSpeed="2.88" loop&gt;
   &lt;div style="height: 480px; max-width: 400px;"&gt;
     &lt;img style="object-fit: cover;" src="https://picsum.photos/400/480?random=1" alt="Random image 1"&gt;
   &lt;/div&gt;
@@ -588,6 +589,7 @@ To change how long an `autoScroll` slideshow waits before it starts or resumes s
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/startdelay.html) -->
 <!-- The below content is automatically added from ./../apiExamples/startdelay.html -->
+
 <auro-slideshow navigation autoScroll startDelay="200" loop>
 <div style="height: 480px; max-width: 400px;">
 <img style="object-fit: cover;" src="https://picsum.photos/400/480?random=1" alt="Random image 1">
@@ -611,8 +613,7 @@ To change how long an `autoScroll` slideshow waits before it starts or resumes s
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/startdelay.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/startdelay.html -->
-
-<pre class="language-html"><code class="language-html">&lt;auro-slideshow navigation autoScroll startDelay="200" loop&gt;
+<pre class="language-html"><code class="language-html">&#10;&lt;auro-slideshow navigation autoScroll startDelay="200" loop&gt;
   &lt;div style="height: 480px; max-width: 400px;"&gt;
     &lt;img style="object-fit: cover;" src="https://picsum.photos/400/480?random=1" alt="Random image 1"&gt;
   &lt;/div&gt;
@@ -672,7 +673,6 @@ To change the text screen readers announce for the slideshow controls, use these
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/slots_aria-label.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/slots_aria-label.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-slideshow autoplay navigation&gt;
   &lt;span slot="ariaLabel.scroll.left"&gt;Show previous slide&lt;/span&gt;
   &lt;span slot="ariaLabel.scroll.right"&gt;Show next slide&lt;/span&gt;
@@ -704,6 +704,7 @@ To change the text screen readers announce for the slideshow controls, use these
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/full-bleed-autoscroll.html) -->
 <!-- The below content is automatically added from ./../apiExamples/full-bleed-autoscroll.html -->
+
 <auro-slideshow fullBleed navigation autoScroll playOnInit loop>
 <div style="height: 480px; max-width: 400px;">
 <img style="object-fit: cover;" src="https://picsum.photos/400/480?random=1" alt="Random image 1">
@@ -736,8 +737,7 @@ To change the text screen readers announce for the slideshow controls, use these
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/full-bleed-autoscroll.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/full-bleed-autoscroll.html -->
-
-<pre class="language-html"><code class="language-html">&lt;auro-slideshow fullBleed navigation autoScroll playOnInit loop&gt;
+<pre class="language-html"><code class="language-html">&#10;&lt;auro-slideshow fullBleed navigation autoScroll playOnInit loop&gt;
   &lt;div style="height: 480px; max-width: 400px;"&gt;
     &lt;img style="object-fit: cover;" src="https://picsum.photos/400/480?random=1" alt="Random image 1"&gt;
   &lt;/div&gt;
@@ -765,3 +765,4 @@ To change the text screen readers announce for the slideshow controls, use these
 &lt;/auro-slideshow&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
+<!-- AURO-GENERATED-CONTENT:END -->
