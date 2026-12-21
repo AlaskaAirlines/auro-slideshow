@@ -50,11 +50,11 @@ const DEFAULT_DELAY = 7000;
  * @summary A customizable slideshow with autoplay, continuous scrolling, navigation arrows, and pagination dots.
  * @customElement auro-slideshow
  *
- * @slot - The slides. Each direct child element becomes one slide.
- * @slot ariaLabel.scroll.left - Text screen readers announce for the previous slide button. Defaults to "Previous slide". {@relevantWhen navigation}
- * @slot ariaLabel.scroll.right - Text screen readers announce for the next slide button. Defaults to "Next slide". {@relevantWhen navigation}
- * @slot ariaLabel.slideshow.play - Text screen readers announce for the button that starts the slideshow. Defaults to "Play slideshow". {@relevantWhen autoplay || autoScroll}
- * @slot ariaLabel.slideshow.pause - Text screen readers announce for the button that pauses the slideshow. Defaults to "Pause slideshow". {@relevantWhen autoplay || autoScroll}
+ * @slot - The slides. Each direct child element becomes one slide. {@category ui}
+ * @slot ariaLabel.scroll.left - Text screen readers announce for the previous slide button. Defaults to "Previous slide". {@relevantWhen navigation} {@category a11y}
+ * @slot ariaLabel.scroll.right - Text screen readers announce for the next slide button. Defaults to "Next slide". {@relevantWhen navigation} {@category a11y}
+ * @slot ariaLabel.slideshow.play - Text screen readers announce for the button that starts the slideshow. Defaults to "Play slideshow". {@relevantWhen autoplay || autoScroll} {@category a11y}
+ * @slot ariaLabel.slideshow.pause - Text screen readers announce for the button that pauses the slideshow. Defaults to "Pause slideshow". {@relevantWhen autoplay || autoScroll} {@category a11y}
  * @csspart prev-button - The button that goes to the previous slide, shown when `navigation` is set, except on touch devices. {@relevantWhen navigation}
  * @csspart next-button - The button that goes to the next slide, shown when `navigation` is set, except on touch devices. {@relevantWhen navigation}
  * @csspart play-pause-button - The button that plays and pauses the slideshow, shown when `autoplay` is set, or when `autoScroll` is set on a device that isn't a touch device. {@relevantWhen autoplay || autoScroll}
@@ -136,6 +136,7 @@ export class AuroSlideshow extends LitElement {
     return {
       /**
        * Adds a play and pause button and moves to the next slide after each `delay`. The slideshow starts playing on page load only when `playOnInit` is also set.
+       * @category behavior
        */
       autoplay: {
         type: Boolean,
@@ -143,6 +144,7 @@ export class AuroSlideshow extends LitElement {
       },
       /**
        * Scrolls the slides at a steady pace instead of stopping on each slide, and adds a play and pause button. The slideshow starts scrolling on page load only when `playOnInit` is also set. Doesn't apply on touch devices (those with a coarse primary pointer), and `autoplay` takes priority when both are set.
+       * @category behavior
        */
       autoScroll: {
         attribute: "autoscroll",
@@ -152,6 +154,7 @@ export class AuroSlideshow extends LitElement {
       /**
        * Starts playback when the slideshow loads. Applies only when `autoplay` or `autoScroll` is set.
        * @relevantWhen autoplay || autoScroll
+       * @category behavior
        */
       playOnInit: {
         attribute: "playoninit",
@@ -163,6 +166,7 @@ export class AuroSlideshow extends LitElement {
        * @type {number | `${number}`}
        * @relevantWhen autoplay
        * @default 7000
+       * @category behavior
        */
       delay: {
         type: Number,
@@ -173,6 +177,7 @@ export class AuroSlideshow extends LitElement {
        * @type {number | `${number}`}
        * @relevantWhen autoScroll
        * @default 0.75
+       * @category behavior
        */
       scrollSpeed: {
         attribute: "scrollspeed",
@@ -184,6 +189,7 @@ export class AuroSlideshow extends LitElement {
        * @type {number | `${number}`}
        * @relevantWhen autoScroll
        * @default 1000
+       * @category behavior
        */
       startDelay: {
         attribute: "startdelay",
@@ -192,6 +198,7 @@ export class AuroSlideshow extends LitElement {
       },
       /**
        * Goes back to the first slide after the last slide instead of stopping at the end. When `loop` isn't set, `autoplay` and `autoScroll` stop on the last slide.
+       * @category behavior
        */
       loop: {
         type: Boolean,
@@ -199,6 +206,7 @@ export class AuroSlideshow extends LitElement {
       },
       /**
        * Shows previous and next arrow buttons when the slides are hovered. When `loop` isn't set, the arrow for a direction is hidden at the first or last slide. The arrows don't appear on touch devices, where the primary pointer is coarse.
+       * @category ui
        */
       navigation: {
         type: Boolean,
@@ -206,6 +214,7 @@ export class AuroSlideshow extends LitElement {
       },
       /**
        * Shows a dot for each slide, with a wider dot for the current slide. When `autoplay` is set, the current dot also shows a progress bar.
+       * @category ui
        */
       pagination: {
         type: Boolean,
@@ -220,6 +229,7 @@ export class AuroSlideshow extends LitElement {
       },
       /**
        * Stretches the slideshow to the full width of the browser window, so parts of the previous and next slides show beside the current slide. Each slide stays as wide as the slideshow's container. The slideshow's parent element must have `overflow-x: hidden`.
+       * @category ui
        */
       fullBleed: {
         attribute: "fullbleed",
